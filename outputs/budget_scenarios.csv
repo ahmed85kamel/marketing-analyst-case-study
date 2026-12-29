@@ -1,0 +1,4 @@
+shift_pct_of_meta_spend,shifted_egp,expected_profit_change_egp,assumption
+10.0,2505549,1237927,constant profit-per-spend at observed channel averages
+20.0,5011097,2475853,constant profit-per-spend at observed channel averages
+30.0,7516646,3713780,constant profit-per-spend at observed channel averages

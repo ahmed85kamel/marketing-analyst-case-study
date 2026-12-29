@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1280" height="640" fill="#f4f1ea"/>
+  <rect x="0" y="0" width="1280" height="210" fill="#5b2ee5"/>
+  <text x="60" y="80" font-size="30" font-weight="bold" fill="#c6f24e" letter-spacing="4">NILESOUQ · MARKETING ANALYST CASE STUDY</text>
+  <text x="60" y="150" font-size="64" font-weight="bold" fill="#ffffff">WHY IS ROAS FALLING?</text>
+  <text x="60" y="192" font-size="26" fill="#e6ddff">18 months · 5 channels · synthetic data</text>
+  <g font-weight="bold">
+    <rect x="60" y="250" width="270" height="150" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+    <rect x="70" y="260" width="270" height="150" fill="none" stroke="#141414" stroke-width="4" opacity="0.25"/>
+    <text x="85" y="300" font-size="22" fill="#5b2ee5">BLENDED ROAS</text>
+    <text x="85" y="365" font-size="58" fill="#141414">3.73</text>
+    <rect x="370" y="250" width="270" height="150" fill="#ff5c7a" stroke="#141414" stroke-width="4"/>
+    <text x="395" y="300" font-size="22" fill="#ffffff">CAC</text>
+    <text x="395" y="365" font-size="58" fill="#ffffff">EGP 542</text>
+    <rect x="680" y="250" width="270" height="150" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+    <text x="705" y="300" font-size="22" fill="#5b2ee5">PROFIT AFTER ADS</text>
+    <text x="705" y="365" font-size="58" fill="#141414">EGP 7.68M</text>
+    <rect x="990" y="250" width="230" height="150" fill="#c6f24e" stroke="#141414" stroke-width="4"/>
+    <text x="1015" y="300" font-size="22" fill="#141414">AD SPEND</text>
+    <text x="1015" y="365" font-size="52" fill="#141414">61.62M</text>
+  </g>
+  <text x="60" y="480" font-size="30" font-weight="bold" fill="#141414">CAC EGP 443 → 633 (+42.9%) · ROAS 4.15 → 3.09</text>
+  <text x="60" y="530" font-size="26" fill="#333333">Meta: only loss-making channel after ads (−EGP 470,840, LTV:CAC 0.98)</text>
+  <text x="60" y="575" font-size="26" fill="#333333">Influencers: ROAS 6.88 · CAC EGP 305 · LTV:CAC 2.07</text>
+</svg>

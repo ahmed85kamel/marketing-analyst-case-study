@@ -1,0 +1,38 @@
+﻿Folder,Measure Name,DAX Formula,Format,Notes
+01 Base,Spend,SUM ( FactAdPerformance[spend_egp] ),"#,##0",Ad spend EGP
+01 Base,Impressions,SUM ( FactAdPerformance[impressions] ),"#,##0",
+01 Base,Clicks,SUM ( FactAdPerformance[clicks] ),"#,##0",
+01 Base,Sessions,SUM ( FactSessions[sessions] ),"#,##0",
+01 Base,Orders,COUNTROWS ( FactOrders ),"#,##0",All orders incl returned/undelivered
+01 Base,Net Revenue,SUM ( FactOrders[net_revenue_egp] ),"#,##0",Zero for returned/undelivered
+01 Base,Gross Profit,SUM ( FactOrders[gross_profit_egp] ),"#,##0",
+01 Base,New Customers,COUNTROWS ( DimCustomer ),"#,##0",Cohort customers in filter context
+02 Efficiency,ROAS,"DIVIDE ( [Net Revenue], [Spend] )",0.00,Revenue per 1 EGP spend
+02 Efficiency,MER,"DIVIDE ( [Net Revenue], [Spend] )",0.00,"Blended ROAS; same formula, use unfiltered by channel"
+02 Efficiency,CAC,"DIVIDE ( [Spend], [New Customers] )","#,##0",Spend per new customer
+02 Efficiency,CPA,"DIVIDE ( [Spend], [Orders] )","#,##0",Spend per order
+02 Efficiency,CTR,"DIVIDE ( [Clicks], [Impressions] )",0.00%,
+02 Efficiency,CPC,"DIVIDE ( [Spend], [Clicks] )",0.00,EGP per click
+02 Efficiency,CPM,"DIVIDE ( [Spend], [Impressions] ) * 1000",0.0,EGP per 1000 impressions
+02 Efficiency,Conversion Rate,"DIVIDE ( [Orders], [Sessions] )",0.00%,"Session to order; orders not session-linked, aggregate ratio"
+02 Efficiency,AOV,"DIVIDE ( [Net Revenue], [Orders] )","#,##0",Net revenue per order
+02 Efficiency,Profit after Ads,[Gross Profit] - [Spend],"#,##0",Primary metric
+02 Efficiency,Profit per Spend,"DIVIDE ( [Profit after Ads], [Spend] )",0.000,Profit per 1 EGP spend
+02 Efficiency,Gross Margin %,"DIVIDE ( [Gross Profit], [Net Revenue] )",0.0%,
+03 Customer,LTV (Gross Profit),"DIVIDE ( [Gross Profit], [New Customers] )","#,##0",Observed-window GP per acquired customer; right-censored for recent cohorts
+03 Customer,LTV:CAC,"DIVIDE ( [LTV (Gross Profit)], [CAC] )",0.00,Below 1 = cohort has not repaid acquisition
+03 Customer,New Customer Revenue,"CALCULATE ( [Net Revenue], FactOrders[is_new_customer] = TRUE () )","#,##0",
+03 Customer,Returning Revenue,"CALCULATE ( [Net Revenue], FactOrders[is_new_customer] = FALSE () )","#,##0",
+03 Customer,Returning Revenue %,"DIVIDE ( [Returning Revenue], [Net Revenue] )",0.0%,
+03 Customer,Return Rate,"DIVIDE ( CALCULATE ( [Orders], FactOrders[returned] = TRUE () ), [Orders] )",0.0%,
+03 Customer,Delivery Rate,"DIVIDE ( CALCULATE ( [Orders], FactOrders[delivered] = TRUE () ), [Orders] )",0.0%,
+03 Customer,COD Share,"DIVIDE ( CALCULATE ( [Orders], FactOrders[payment_method] = ""COD"" ), [Orders] )",0.0%,
+04 Time,Spend MoM %,"VAR Prev = CALCULATE ( [Spend], DATEADD ( DimDate[Date], -1, MONTH ) ) RETURN DIVIDE ( [Spend] - Prev, Prev )",0.0%,Requires DimDate marked as date table
+04 Time,Revenue MoM %,"VAR Prev = CALCULATE ( [Net Revenue], DATEADD ( DimDate[Date], -1, MONTH ) ) RETURN DIVIDE ( [Net Revenue] - Prev, Prev )",0.0%,
+04 Time,ROAS MoM Change,"VAR Prev = CALCULATE ( [ROAS], DATEADD ( DimDate[Date], -1, MONTH ) ) RETURN [ROAS] - Prev",0.00,Points change
+04 Time,Spend YoY %,"VAR Prev = CALCULATE ( [Spend], DATEADD ( DimDate[Date], -12, MONTH ) ) RETURN DIVIDE ( [Spend] - Prev, Prev )",0.0%,Only 6 YoY months in 18-month sample
+04 Time,Revenue YoY %,"VAR Prev = CALCULATE ( [Net Revenue], DATEADD ( DimDate[Date], -12, MONTH ) ) RETURN DIVIDE ( [Net Revenue] - Prev, Prev )",0.0%,
+04 Time,CAC YoY %,"VAR Prev = CALCULATE ( [CAC], DATEADD ( DimDate[Date], -12, MONTH ) ) RETURN DIVIDE ( [CAC] - Prev, Prev )",0.0%,CAC uses cohort month via DimCustomer relationship; see guide
+05 Alerts,Profit Alert Color,"IF ( [Profit after Ads] < 0, ""#C0392B"", IF ( [LTV:CAC] < 1, ""#E67E22"", ""#1E8449"" ) )",General,Conditional formatting hex
+05 Alerts,ROAS Alert Color,"IF ( [ROAS] < 3, ""#C0392B"", IF ( [ROAS] < 3.73, ""#E67E22"", ""#1E8449"" ) )",General,3.73 = blended ROAS of this synthetic sample
+05 Alerts,CAC Alert Color,"IF ( [CAC] > 633, ""#C0392B"", IF ( [CAC] > 542, ""#E67E22"", ""#1E8449"" ) )",General,"542 blended CAC, 633 last-3-months CAC in sample"
